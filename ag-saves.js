@@ -4,7 +4,7 @@
  *    from /assets/arcade/ports/<game> to /ports/<game> on 2026-12-11, so an existing save is
  *    copied to the new folder once (the old copy is kept).
  * 2. Subway Surfers: coins are topped up to MAX_COINS on every load ("infinite" coins).
- *    The save is [int32 20][SHA-1 of BSON][BSON]; the checksum is recomputed after the change.
+ *    The save is [int32 20][SHA-1 of BSON][int32 BSON length][BSON]; the checksum is recomputed.
  *
  * Usage: wait for window.agSavesReady (a promise that never rejects) before starting Unity.
  */
@@ -49,7 +49,7 @@
 
   function findInt32(bytes, name) {
     var pat = new TextEncoder().encode('\x10' + name + '\x00');
-    outer: for (var i = 24; i <= bytes.length - pat.length - 4; i++) {
+    outer: for (var i = 28; i <= bytes.length - pat.length - 4; i++) {
       for (var j = 0; j < pat.length; j++) if (bytes[i + j] !== pat[j]) continue outer;
       return i + pat.length;
     }
@@ -65,11 +65,11 @@
       if (!entry || !entry.contents) continue;
       var bytes = new Uint8Array(entry.contents);
       var view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-      if (bytes.length < 28 || view.getInt32(0, true) !== 20 || view.getInt32(24, true) !== bytes.length - 24) continue;
+      if (bytes.length < 28 || view.getInt32(0, true) !== 20 || view.getInt32(24, true) !== bytes.length - 28) continue;
       var at = findInt32(bytes, 'obfuscatedCoins');
       if (at < 0 || view.getInt32(at, true) >= MAX_COINS) continue;
       view.setInt32(at, MAX_COINS, true);
-      bytes.set(new Uint8Array(await crypto.subtle.digest('SHA-1', bytes.slice(24))), 4);
+      bytes.set(new Uint8Array(await crypto.subtle.digest('SHA-1', bytes.slice(28))), 4);
       entry.contents = bytes;
       entry.timestamp = new Date();
       var tx = db.transaction('FILE_DATA', 'readwrite');
