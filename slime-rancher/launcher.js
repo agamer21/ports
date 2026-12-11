@@ -65,6 +65,7 @@ start.addEventListener('click', async () => {
     navigator.serviceWorker.addEventListener('message', event => {
       if (event.data?.type === 'slime-rancher-download-error') showError(event.data.message);
     });
+    await window.agSavesReady;
     window.UnityLoader.instantiate('unity', 'Build/web.json', {
       onerror: showError,
       onProgress: (_, progress) => {

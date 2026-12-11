@@ -32,6 +32,7 @@
         document.head.appendChild(controller);
       }
     </script>
+    <script src="../ag-saves.js?v=1"></script>
     <script src="game-data.js?v=same-site-1"></script>
     <script>
       var buildUrl = "Build";
@@ -113,7 +114,7 @@
           });
         });
       };
-      document.body.appendChild(script);
+      window.agSavesReady.then(() => document.body.appendChild(script));
     </script>
   </body>
 </html>
