@@ -7,7 +7,7 @@
     <script type="text/javascript">
       (function () {
         const originalFetch = window.fetch;
-        const CDN_BASE = "/assets/arcade/ports/cat-goes-fishing/";
+        const CDN_BASE = "/ports/cat-goes-fishing/";
 
         function rewriteURL(url) {
           if (typeof url !== "string") return url;
@@ -380,7 +380,7 @@
       var startingAspect;
       var Module = {
         locateFile: function (path) {
-          return "/assets/arcade/ports/cat-goes-fishing/" + path;
+          return "/ports/cat-goes-fishing/" + path;
         },
         preRun: [],
         postRun: [],
@@ -703,7 +703,7 @@
     <script
       async
       type="text/javascript"
-      src="/assets/arcade/ports/cat-goes-fishing/runner.js"
+      src="/ports/cat-goes-fishing/runner.js"
     ></script>
   </body>
 </html>
